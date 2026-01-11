@@ -12,14 +12,18 @@ const DEMO_SQUARES = [
   { id: 4, text: 'Find someone who plays an instrument', marked: false },
 ];
 
+// Step progression constants
+const STEP_2_TRIGGER_SQUARE = 2; // Clicking "Find someone with a pet" advances to step 2
+const STEP_3_TRIGGER_SQUARE = 4; // Clicking "Find someone who plays an instrument" advances to step 3
+
 export function StartScreen({ onStart }: StartScreenProps) {
   const [hoveredSquare, setHoveredSquare] = useState<number | null>(null);
   const [step, setStep] = useState<number>(1);
 
   const handleDemoClick = (id: number) => {
-    if (id === 2) {
+    if (id === STEP_2_TRIGGER_SQUARE) {
       setStep(2);
-    } else if (id === 4) {
+    } else if (id === STEP_3_TRIGGER_SQUARE) {
       setStep(3);
     }
   };
